@@ -1306,21 +1306,7 @@
     // Хук для перерисовки графика при смене темы (OLED).
     window.__doncryptonRedraw = () => { if (state.series) drawChart(); };
 
-  async function init() {
-    cacheUI();
-    await loadAllProfiles();
-    wire();
-    renderStartScreen();
-    showScreen('start');
-
-    const savedWeather = localStorage.getItem(WEATHER_KEY);
-    if (savedWeather) applyWeather(savedWeather);
-    updateWeatherButton();
-
-    // Хук для перерисовки графика при смене темы (OLED).
-    window.__doncryptonRedraw = () => { if (state.series) drawChart(); };
-
-    // === НАЧАЛО ВСТАВКИ ДЛЯ PWA ===
+    // === ВСТАВКА ДЛЯ PWA ===
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(err => {
