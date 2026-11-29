@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DonCrypTon</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/oled.css" />
+</head>
+<body>
+  <div id="fxLayer"></div>
+
+  <div class="top-left" id="top-left">
+    <button class="burger-btn" id="btn-burger" title="Меню" aria-expanded="false" aria-label="Меню">
+      <span></span>
+    </button>
+    <div class="controls-drawer" id="controls-drawer">
+      <div class="menu-anchor">
+        <button class="weather-btn" id="btn-weather" title="Погода" aria-haspopup="true" aria-expanded="false"><span id="weather-icon">☀️</span></button>
+        <div class="weather-menu" id="weather-menu" role="menu">
+          <button class="weather-item" data-weather="autumn">🍁 Осень</button>
+          <button class="weather-item" data-weather="winter">❄️ Зима</button>
+          <button class="weather-item" data-weather="spring">🌸 Весна</button>
+          <button class="weather-item" data-weather="">✕ Выключить</button>
+        </div>
+      </div>
+      <div class="menu-anchor">
+        <button class="weather-btn oled-btn" id="btn-oled" title="OLED режим" aria-pressed="false"><span id="oled-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-bar">
+    <div class="menu-anchor">
+      <button class="profile-btn" id="btn-profile">
+        <span id="profile-name">Гость</span>
+        <span class="caret">▾</span>
+      </button>
+      <div class="profile-menu" id="profile-menu">
+        <div class="profile-list" id="profile-list"></div>
+        <div class="profile-new">
+          <input type="text" id="profile-new-input" placeholder="Новый профиль" maxlength="24" />
+          <button class="btn btn--sm" id="profile-new-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+
+    <!-- СТАРТ -->
+    <section class="screen screen--start" id="screen-start">
+      <header class="brand brand--main">
+        <h1>Don<span>Cryp</span>Ton</h1>
+        <p class="tagline">Симулятор торговли во времени</p>
+      </header>
+
+      <div class="bento bento--start">
+        <div class="card">
+          <div class="label">Лучший результат</div>
+          <div class="value" id="best-value">$0.00</div>
+        </div>
+        <div class="card">
+          <div class="label">Завершено сессий</div>
+          <div class="value" id="sessions-value">0</div>
+        </div>
+      </div>
+
+      <div class="start-bottom">
+        <button class="btn btn--ghost btn--lg" id="btn-continue" style="display:none">Продолжить сессию</button>
+        <button class="btn btn--primary btn--lg" id="btn-new-session">Новая сессия</button>
+        <p class="hint">Комиссия 0.1% · PnL в реальном времени</p>
+      </div>
+    </section>
+
+    <!-- ТЕРМИНАЛ -->
+    <section class="screen screen--trade" id="screen-trade">
+      <header class="trade-header">
+        <div class="trade-header-left">
+          <button class="btn btn--icon" id="btn-back" aria-label="Назад">←</button>
+          <div>
+            <div class="coin-line">
+              <span id="coin-symbol">BTC</span>
+              <span class="sep">•</span>
+              <span id="coin-year">2020</span>
+            </div>
+            <div class="date" id="sim-date">1 окт 2020, 00:00</div>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="btn-end">Завершить</button>
+      </header>
+
+      <div class="hud-line">
+        <span class="difficulty-badge" id="hud-difficulty">Средний</span>
+        <span class="hud-goal" id="hud-goal">Цель: $2 000</span>
+        <span class="hud-sleep" id="hud-sleep" style="display:none">💤 Сон</span>
+      </div>
+
+      <div class="balance-card">
+        <div class="bal-row">
+          <div><div class="label">Свободно</div><div class="value" id="usd-value">$0.00</div></div>
+          <div><div class="label">Портфель</div><div class="value" id="total-value">$0.00</div></div>
+        </div>
+        <div class="bal-row">
+          <div><div class="label">Позиция</div><div class="value" id="crypto-value">$0.00</div></div>
+          <div><div class="label">PnL</div><div class="value" id="pnl-value">+$0.00 (+0.00%)</div></div>
+        </div>
+        <div class="price-row">
+          <span class="label">Цена</span>
+          <span class="value" id="price-value">$0.00</span>
+          <span class="change" id="price-change">▲ 0.00%</span>
+        </div>
+      </div>
+
+      <div class="timeframes">
+        <button class="tf-btn" data-tf="day">День</button>
+        <button class="tf-btn" data-tf="month">Месяц</button>
+        <button class="tf-btn" data-tf="year">Год</button>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+        <div class="chart-tooltip" id="chart-tooltip"></div>
+      </div>
+
+      <div class="time-controls">
+        <button class="btn btn--step" data-step="5m">+5 мин</button>
+        <button class="btn btn--step" data-step="1h">+1 час</button>
+        <button class="btn btn--step" data-step="1d">+1 день</button>
+      </div>
+
+      <div class="order-panel">
+        <input type="number" id="order-amount" placeholder="Сумма в $" min="0" step="1" />
+        <div class="percent-row">
+          <button class="btn btn--pct" data-pct="10">10%</button>
+          <button class="btn btn--pct" data-pct="25">25%</button>
+          <button class="btn btn--pct" data-pct="50">50%</button>
+        </div>
+        <div class="action-row">
+          <button class="btn btn--buy" id="btn-buy">Купить</button>
+          <button class="btn btn--sell" id="btn-sell">Продать</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИТОГИ -->
+    <section class="screen screen--result" id="screen-result">
+      <header class="brand">
+        <h1>Итоги забега</h1>
+        <p class="tagline" id="result-tagline">Эпоха завершена</p>
+      </header>
+      <div class="result-badge" id="result-badge"></div>
+      <div class="bento">
+        <div class="card"><div class="label">Стартовый депозит</div><div class="value" id="final-start">$0.00</div></div>
+        <div class="card"><div class="label">Итоговый капитал</div><div class="value" id="final-capital">$0.00</div></div>
+        <div class="card"><div class="label">PnL</div><div class="value" id="final-pnl">$0.00</div></div>
+        <div class="card"><div class="label">Сделок</div><div class="value" id="final-trades">0</div></div>
+      </div>
+      <div class="start-bottom">
+        <button class="btn btn--primary btn--lg" id="btn-again">Новая сессия</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ПОДТВЕРЖДЕНИЕ -->
+    <div class="modal" id="confirm-modal" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-title" id="modal-title">Завершить сессию?</div>
+        <div class="modal-text" id="modal-text">Текущий капитал и сделки будут записаны в историю.</div>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" id="modal-cancel">Отмена</button>
+          <button class="btn btn--primary" id="modal-confirm">Завершить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- СЛОЖНОСТЬ -->
+    <div class="modal" id="difficulty-modal" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="diff-backdrop"></div>
+      <div class="modal-card modal-card--wide">
+        <div class="modal-title">Выберите сложность</div>
+        <div class="modal-text" id="diff-warning" style="display:none">⚠ Текущая сессия будет сброшена.</div>
+        <div class="difficulty-list">
+          <button class="difficulty-btn" data-diff="sandbox">
+            <div class="diff-name">Песочница</div>
+            <div class="diff-desc">$100 000 · без цели</div>
+          </button>
+          <button class="difficulty-btn" data-diff="medium">
+            <div class="diff-name">Средний</div>
+            <div class="diff-desc">$1 000 · цель $2 000</div>
+          </button>
+          <button class="difficulty-btn" data-diff="hard">
+            <div class="diff-name">Сложный</div>
+            <div class="diff-desc">$250 · цель $1 000 · сон 23–8</div>
+          </button>
+          <button class="difficulty-btn difficulty-btn--insane" data-diff="insane">
+            <div class="diff-name">БЕЗУМИЕ</div>
+            <div class="diff-desc">$250 · цель $1 000 · сон · события · платежи</div>
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" id="diff-cancel">Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- СОБЫТИЕ -->
+    <div class="modal" id="info-modal" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="info-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-title" id="info-title">Событие</div>
+        <div class="modal-text" id="info-text"></div>
+        <div class="modal-actions">
+          <button class="btn btn--primary" id="info-ok">ОК</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/web-api.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/oled.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

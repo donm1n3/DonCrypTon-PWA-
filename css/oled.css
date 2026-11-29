@@ -1,0 +1,66 @@
+/* ---------- OLED mode ---------- */
+
+body.oled {
+  --bg: #000000;
+  --bg-soft: #0A0A0A;
+  --fg: #FFFFFF;
+  --muted: #6E6E6E;
+  --line: #1F1F1F;
+  --line-strong: #FFFFFF;
+  --glass: rgba(0, 0, 0, 0.7);
+  --glass-strong: rgba(0, 0, 0, 0.9);
+}
+
+body.oled .card,
+body.oled .balance-card,
+body.oled .chart-wrap,
+body.oled .modal-card,
+body.oled .profile-menu,
+body.oled .weather-menu {
+  background: var(--bg-soft);
+}
+
+body.oled .modal.show .modal-backdrop {
+  background: rgba(0,0,0,0.78);
+  backdrop-filter: blur(10px) saturate(0.8);
+  -webkit-backdrop-filter: blur(10px) saturate(0.8);
+}
+
+body.oled .result-badge.success { background: #052e16; color: #4ade80; border-color: #166534; }
+body.oled .result-badge.fail    { background: #2a0a0a; color: #f87171; border-color: #991B1B; }
+body.oled .result-badge.neutral { background: var(--bg-soft); color: var(--muted); border-color: var(--line); }
+
+body.oled .chart-tooltip { background: #FFFFFF; color: #000000; }
+body.oled .chart-tooltip .tt-time { color: #555; }
+
+
+/* OLED: выбор сложности и модалки остаются читаемыми */
+body.oled .difficulty-btn {
+  background: var(--bg-soft);
+  color: var(--fg);
+  border-color: var(--line);
+}
+body.oled .difficulty-btn:hover { border-color: var(--fg); }
+body.oled .difficulty-btn--insane {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+body.oled .difficulty-btn--insane .diff-desc { color: var(--bg); opacity: 0.65; }
+body.oled .difficulty-btn--insane:hover {
+  background: var(--bg-soft);
+  color: var(--fg);
+}
+
+body.oled .modal.show .modal-backdrop {
+  background: rgba(0,0,0,0.72);
+}
+
+
+/* ---------- OLED: меню профилей ---------- */
+
+body.oled .profile-menu {
+  border-color: var(--line);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line);
+}
+body.oled .profile-menu::before { color: var(--muted); }

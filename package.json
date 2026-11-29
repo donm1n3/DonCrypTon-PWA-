@@ -1,0 +1,12 @@
+{
+  "name": "doncrypton",
+  "version": "1.0.0",
+  "description": "DonCrypTon — minimalist crypto trading time-travel simulator",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
