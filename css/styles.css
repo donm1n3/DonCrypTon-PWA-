@@ -1091,3 +1091,83 @@ body:has(.modal.show) .profile-bar {
   color: #FFFFFF;
   border-color: #0A0A0A;
 }
+
+/* ================= FIX: переполнение экрана ================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;          /* убивает горизонтальный скролл */
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;          /* учитывает адресную строку Safari/Chrome */
+}
+
+/* Каждый активный экран скроллится по вертикали, а не обрезает низ */
+.screen.active {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Панель ордеров и её строки не вылезают за контейнер */
+.order-panel,
+.order-panel > *,
+.percent-row,
+.action-row,
+.time-controls,
+.timeframes {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Кнопки во flex-рядах делят место поровну и сжимаются */
+.percent-row,
+.action-row,
+.time-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.percent-row .btn,
+.action-row .btn,
+.time-controls .btn {
+  flex: 1 1 0;
+  min-width: 0;              /* ключевое: иначе flex-item не сжимается */
+}
+
+/* Инпут на всю ширину, без распирания */
+#order-amount {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Canvas и обёртка — не раздувают ширину */
+#chart, .chart-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Модалки не выходят за экран */
+.modal-card {
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+.difficulty-btn {
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Любая кнопка / инпут — не шире контейнера */
+button, input, .btn { max-width: 100%; }
+/* ============================================================ */
