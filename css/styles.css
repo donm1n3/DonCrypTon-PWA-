@@ -508,15 +508,17 @@ body {
 
 /* заголовок на главном экране — крупнее */
 .brand--main h1 {
-  font-size: 68px;          /* было 54px */
+  font-size: clamp(32px, 9vw, 68px);
   letter-spacing: -0.035em;
   font-weight: 600;
   line-height: 1.02;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
-/* сдвигаем весь бренд-блок ниже */
 .brand--main {
-  padding-top: 96px;        /* было 56px (наследовалось от .brand) */
+  padding-top: clamp(24px, 8vh, 96px);
+  flex-shrink: 0;
 }
 
 .bento--start {
