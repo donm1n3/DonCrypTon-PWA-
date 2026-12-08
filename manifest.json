@@ -4,6 +4,7 @@
   "description": "Симулятор торговли во времени",
   "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#FFFFFF",
   "theme_color": "#0A0A0A",
   "icons": [

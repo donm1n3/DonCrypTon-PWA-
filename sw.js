@@ -1,4 +1,4 @@
-const CACHE_NAME = 'doncrypton-v1';
+const CACHE_NAME = 'doncrypton-v2';
 const ASSETS = [
   './',
   './index.html',
