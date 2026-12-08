@@ -32,8 +32,9 @@ body {
 
 #app {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100vh;      /* фолбэк */
+  height: 100dvh;     /* учитывает адресную строку на мобильных */
   overflow: hidden;
   z-index: 2;
 }
@@ -44,6 +45,9 @@ body {
   position: absolute;
   inset: 0;
   padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -220,7 +224,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-bottom: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  flex-shrink: 0;
 }
 
 .hint {
@@ -389,7 +394,9 @@ body {
   flex-direction: column;
   gap: 8px;
   padding-top: 6px;
+  padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
+  flex-shrink: 0;
 }
 
 #order-amount {
@@ -1108,13 +1115,12 @@ body {
 
 /* Каждый активный экран скроллится по вертикали, а не обрезает низ */
 .screen.active {
-  min-height: 100vh;
   min-height: 100dvh;
-  max-height: 100vh;
   max-height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 /* Панель ордеров и её строки не вылезают за контейнер */
@@ -1128,19 +1134,19 @@ body {
   box-sizing: border-box;
 }
 
-/* Кнопки во flex-рядах делят место поровну и сжимаются */
+
+/* Кнопки во рядах делят место поровну и сжимаются, но остаются в сетке */
 .percent-row,
 .action-row,
 .time-controls {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+  max-width: 100%;
 }
 .percent-row .btn,
 .action-row .btn,
 .time-controls .btn {
-  flex: 1 1 0;
-  min-width: 0;              /* ключевое: иначе flex-item не сжимается */
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 
 /* Инпут на всю ширину, без распирания */

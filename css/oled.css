@@ -64,3 +64,9 @@ body.oled .profile-menu {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line);
 }
 body.oled .profile-menu::before { color: var(--muted); }
+
+/* OLED: нижние блоки тоже с учётом безопасной зоны */
+body.oled .start-bottom,
+body.oled .order-panel {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
